@@ -1,5 +1,6 @@
 <script setup>
 import { ref, onMounted } from 'vue'
+import axios from 'axios'
 
 const dolares = ref([])
 const OP = ref("")
@@ -13,14 +14,11 @@ const dolarOficial = ref(null)
 
 async function cargarDolares() {
   try {
-    const respuesta = await fetch("https://dolarapi.com/v1/dolares")
-    const data = await respuesta.json()
-    console.log("Datos cargados:", data)
-    dolares.value = data
-    dolarOficial.value = data.find(d => d.casa === 'oficial')
+    const respuesta = await axios.get("https://dolarapi.com/v1/dolares")
+    dolares.value = respuesta.data
+    dolarOficial.value = respuesta.data.find(d => d.casa === 'oficial')
     loading.value = false
   } catch (error) {
-    console.log(error)
     alert("Error al cargar las cotizaciones. Por favor, recarga la página.")
     loading.value = false
   }
